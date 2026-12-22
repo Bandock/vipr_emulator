@@ -4,6 +4,7 @@ project(vipr_emulator VERSION 0.3 LANGUAGES CXX)
 find_package(Threads REQUIRED)
 find_package(fmt REQUIRED)
 find_package(SDL3 REQUIRED CONFIG REQUIRED COMPONENTS SDL3)
+find_package(msbtfont REQUIRED)
 
 set(CURRENT_RENDERER "OpenGL 2.1" CACHE STRING "Renderer to build with.")
 set_property(CACHE CURRENT_RENDERER PROPERTY STRINGS "OpenGL 2.1;OpenGL 3.0;OpenGL ES 2.0;OpenGL ES 3.0")
@@ -37,4 +38,4 @@ add_executable(vipr_emulator src/${CURRENT_RENDERER_SOURCE_DIR}/renderer.cpp src
 add_custom_command(TARGET vipr_emulator PRE_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory ${PROJECT_SOURCE_DIR}/assets ${PROJECT_BINARY_DIR})
 target_include_directories(vipr_emulator PUBLIC "${PROJECT_SOURCE_DIR}/include" "${PROJECT_SOURCE_DIR}/include/${CURRENT_RENDERER_INCLUDE_DIR}")
 target_compile_features(vipr_emulator PRIVATE cxx_std_20)
-target_link_libraries(vipr_emulator PRIVATE fmt::fmt SDL3::SDL3 ${CURRENT_RENDERER_LIBRARIES} Threads::Threads msbtfont)
+target_link_libraries(vipr_emulator PRIVATE fmt::fmt SDL3::SDL3 ${CURRENT_RENDERER_LIBRARIES} Threads::Threads msbtfont::msbtfont)

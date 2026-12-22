@@ -54,7 +54,7 @@ namespace VIPR_Emulator
 			void SetFontColor(uint8_t r, uint8_t g, uint8_t b);
 			void SetFontFlags(uint32_t flags);
 			void DrawChar(char character, uint16_t x, uint16_t y);
-			void DrawText(std::string tex, uint16_t x, uint16_t y);
+			void DrawText(std::string text, uint16_t x, uint16_t y);
 			void DrawByte(uint8_t data, uint8_t line, uint8_t offset, uint8_t background_color, uint8_t dot_color);
 		private:
 			SDL_Window *CurrentWindow;

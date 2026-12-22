@@ -1,6 +1,6 @@
 #include "vp550.hpp"
 
-VIPR_Emulator::VP550::VP550(double input_frequency) : generate_tone(false)
+VIPR_Emulator::VP550::VP550(double input_frequency) : generate_tone(false), master_volume(0.0)
 {
 	for (size_t i = 0; i < frequency_generator.size(); ++i)
 	{

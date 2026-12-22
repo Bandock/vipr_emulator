@@ -82,6 +82,10 @@ namespace VIPR_Emulator
 							mixer.SetAudioOutput(0, VP595_audio_output_callback, simple_sound_board.get(), 0x03);
 							break;
 						}
+						case ExpansionBoardType::VP550_SuperSoundSystem:
+						{
+							break;
+						}
 					}
 				}
 			}
@@ -108,6 +112,10 @@ namespace VIPR_Emulator
 							simple_sound_board = nullptr;
 							tone_generator = std::make_unique<ToneGenerator>();
 							mixer.SetAudioOutput(0, tone_generator_audio_output_callback, tone_generator.get(), 0x03);
+							break;
+						}
+						case ExpansionBoardType::VP550_SuperSoundSystem:
+						{
 							break;
 						}
 					}

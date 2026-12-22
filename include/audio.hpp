@@ -16,8 +16,8 @@ namespace VIPR_Emulator
 		int right;
 	};
 
-	using AudioFrame = std::array<int, 4096>;
-	using StereoAudioFrame = std::array<StereoAudioData, 4096>;
+	using AudioFrame = std::array<int, 2048>;
+	using StereoAudioFrame = std::array<StereoAudioData, 2048>;
 	using AudioOutputCallback = double (*)(void *userdata);
 
 	struct AudioOutputData

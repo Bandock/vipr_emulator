@@ -29,7 +29,8 @@ namespace VIPR_Emulator
 			}
 		private:
 			bool generate_tone;
-			std::array<double, 2> volume;
+			double master_volume;
+			std::array<uint8_t, 2> tone_volume;
 			std::array<double, 2> current_period;
 			std::array<CDP1863, 2> frequency_generator;
 	};
