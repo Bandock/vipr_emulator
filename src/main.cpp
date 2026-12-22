@@ -61,6 +61,7 @@ VIPR_Emulator::Application::Application() : current_hex_key(0x0), key_down_callb
 
 VIPR_Emulator::Application::~Application()
 {
+	System.CleanupAudio();
 	SDL_Quit();
 }
 

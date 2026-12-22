@@ -143,6 +143,11 @@ namespace VIPR_Emulator
 				*/
 			}
 
+			inline void CleanupAudio()
+			{
+				mixer.CleanupAudioMixer();
+			}
+
 			inline bool Fail() const
 			{
 				return fail;

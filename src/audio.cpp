@@ -2,23 +2,13 @@
 #include <chrono>
 #include <fmt/core.h>
 
-VIPR_Emulator::AudioMixer::AudioMixer() : playback_stream(nullptr), processing(false), volume(0.5), audio_output(2)
+VIPR_Emulator::AudioMixer::AudioMixer() : device(0), playback_stream(nullptr), processing(false), volume(0.5), audio_output(2)
 {
 	SDL_zero(spec);
 }
 
 VIPR_Emulator::AudioMixer::~AudioMixer()
 {
-	if (processing)
-	{
-		processing = false;
-		AudioProcessingThread.join();
-	}
-	if (playback_stream != nullptr)
-	{
-		SDL_UnbindAudioStream(playback_stream);
-	}
-	SDL_CloseAudioDevice(device);
 }
 
 void VIPR_Emulator::AudioMixer::SetupAudioMixer(std::string output_audio_device)
@@ -52,6 +42,24 @@ void VIPR_Emulator::AudioMixer::SetupAudioMixer(std::string output_audio_device)
 		}
 	}
 	AudioProcessingThread = std::thread(AudioMixer::AudioProcessor, this);
+}
+
+void VIPR_Emulator::AudioMixer::CleanupAudioMixer()
+{
+	if (device != 0)
+	{
+		if (processing)
+		{
+			processing = false;
+			AudioProcessingThread.join();
+		}
+		if (playback_stream != nullptr)
+		{
+			SDL_UnbindAudioStream(playback_stream);
+			SDL_DestroyAudioStream(playback_stream);
+		}
+		SDL_CloseAudioDevice(device);
+	}
 }
 
 void VIPR_Emulator::AudioMixer::AudioProcessor(AudioMixer *mixer)

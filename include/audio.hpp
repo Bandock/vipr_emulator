@@ -34,6 +34,7 @@ namespace VIPR_Emulator
 			~AudioMixer();
 
 			void SetupAudioMixer(std::string output_audio_device);
+			void CleanupAudioMixer();
 
 			inline void SetVolume(uint8_t volume)
 			{
